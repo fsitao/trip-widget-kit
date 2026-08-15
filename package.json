@@ -1,0 +1,23 @@
+{
+  "name": "trip-widget-kit",
+  "version": "1.0.0",
+  "description": "Turn any itinerary into a live iOS home-screen widget + offline web app. One JSON file drives everything.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/fsitao/trip-widget-kit",
+  "repository": { "type": "git", "url": "https://github.com/fsitao/trip-widget-kit.git" },
+  "keywords": ["scriptable", "ios", "widget", "travel", "itinerary", "open-meteo", "trip-planner"],
+  "scripts": {
+    "test": "node test/schema.test.mjs && node test/timeline.test.mjs && node test/render.test.mjs",
+    "test:schema": "node test/schema.test.mjs",
+    "test:logic": "node test/timeline.test.mjs",
+    "test:render": "node test/render.test.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "jsdom": "^26.0.0"
+  }
+}

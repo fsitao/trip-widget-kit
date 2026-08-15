@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E1116">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Trip</title>
+<!--
+  Trip Widget Kit — companion web app
+  https://github.com/fsitao/trip-widget-kit   MIT License
+
+  Single file, no build step, no dependencies.
+  Data resolution order:
+    1. ./trip.json  (fetch — works when served over http/https)
+    2. the inline <script id="trip-data"> block below (works offline / file://)
+-->
+<style>
+  :root{
+    --bg:#0E1116; --card:#161B22; --card2:#1C232B; --line:#252C36;
+    --tx:#F2F4F7; --dim:#8B949E; --faint:#5A6472;
+    --accent:#FF8A3D; --next:#4FA3FF; --warn:#FF5C5C; --ok:#3FB950;
+    --r:16px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#F5F6F8; --card:#FFF; --card2:#F0F2F5; --line:#E3E6EA;
+           --tx:#11161C; --dim:#5C6672; --faint:#8B949E; }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","PingFang SC",system-ui,sans-serif;
+    padding-bottom:env(safe-area-inset-bottom)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:680px;margin:0 auto;padding:0 14px 40px}
+
+  /* ── header ───────────────────────────────── */
+  header{position:sticky;top:0;z-index:20;background:var(--bg);
+    padding:calc(env(safe-area-inset-top) + 10px) 0 8px;}
+  .hrow{display:flex;align-items:baseline;gap:10px}
+  .clock{font-size:26px;font-weight:700;letter-spacing:-.5px}
+  .date{font-size:13px;color:var(--dim)}
+  .spacer{flex:1}
+  .variants{display:flex;gap:0;background:var(--card);border-radius:10px;padding:3px}
+  .variants button{border:0;background:transparent;color:var(--dim);font-size:12px;
+    padding:6px 11px;border-radius:8px;font-weight:600;cursor:pointer}
+  .variants button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+  .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0 4px;margin:0 -14px;padding-left:14px;padding-right:14px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--dim);
+    font-size:13px;padding:7px 15px;border-radius:999px;cursor:pointer;font-weight:600}
+  .tabs button[aria-pressed="true"]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+
+  /* ── cards ────────────────────────────────── */
+  .card{background:var(--card);border-radius:var(--r);padding:14px;margin:12px 0;border:1px solid transparent}
+  .card.hi{border-color:var(--accent)}
+  .lbl{font-size:11px;color:var(--dim);letter-spacing:.4px;text-transform:uppercase;font-weight:600}
+  .big{font-size:40px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin:6px 0 2px}
+  .big.sm{font-size:26px}
+  .sub{font-size:13px;color:var(--dim)}
+  .cta{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;
+    background:var(--accent);color:#fff;font-size:15px;font-weight:700;text-align:center;cursor:pointer}
+
+  /* ── weather ──────────────────────────────── */
+  .wxhead{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);margin:14px 2px 8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+  .wxgrid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-radius:var(--r);overflow:hidden}
+  .wxcell{padding:14px 6px;text-align:center;border-right:1px solid var(--line)}
+  .wxcell:last-child{border-right:0}
+  .wxv{font-size:22px;font-weight:700}
+  .wxv small{font-size:12px;font-weight:600;color:var(--dim)}
+  .wxk{font-size:11px;color:var(--dim);margin-top:2px}
+  .hours{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px -14px 0;padding:0 14px}
+  .hours::-webkit-scrollbar{display:none}
+  .hr{flex:0 0 auto;background:var(--card);border-radius:12px;padding:9px 12px;text-align:center;min-width:60px}
+  .hr .h{font-size:11px;color:var(--faint)}
+  .hr .e{font-size:19px;line-height:1.3}
+  .hr .t{font-size:15px;font-weight:700}
+  .hr .p{font-size:11px;color:var(--next)}
+
+  /* ── timeline ─────────────────────────────── */
+  .day{margin-top:22px}
+  .dayhead{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+  .dayhead b{font-size:17px}
+  .dayhead span{font-size:12px;color:var(--dim)}
+  .daynote{font-size:12px;color:var(--dim);margin:4px 0 8px}
+  .warn{background:rgba(255,92,92,.1);border-left:3px solid var(--warn);
+    padding:9px 11px;border-radius:0 10px 10px 0;font-size:12.5px;margin:8px 0;color:var(--tx)}
+
+  .it{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .it:last-child{border-bottom:0}
+  .it .tm{flex:0 0 46px;font-size:12px;font-weight:700;color:var(--dim);padding-top:2px;font-variant-numeric:tabular-nums}
+  .it.now .tm{color:var(--accent)}
+  .it .bd{flex:1;min-width:0}
+  .it .ti{font-size:15px;font-weight:600;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+  .it .ti .k{font-size:14px}
+  .it .meta{font-size:12px;color:var(--dim);margin-top:3px;display:flex;gap:10px;flex-wrap:wrap}
+  .it .hl{font-size:12.5px;color:var(--dim);margin-top:6px;padding-left:12px;border-left:2px solid var(--line)}
+  .it .hl div{margin:3px 0}
+  .it .tr{font-size:12px;color:var(--faint);margin-top:6px}
+  .pill{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;vertical-align:1px}
+  .pill.req{background:rgba(255,92,92,.16);color:var(--warn)}
+  .pill.rec{background:rgba(255,138,61,.16);color:var(--accent)}
+  .pill.v{background:var(--card2);color:var(--dim)}
+  .maplink{font-size:12px;color:var(--next);font-weight:600;white-space:nowrap}
+
+  /* ── todo ─────────────────────────────────── */
+  .todo{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;background:var(--card);
+    border-radius:12px;margin:8px 0}
+  .todo.u{background:rgba(255,92,92,.08);border:1px solid rgba(255,92,92,.25)}
+  .todo input{margin-top:3px;accent-color:var(--accent);width:17px;height:17px;flex:0 0 auto}
+  .todo .t{flex:1;font-size:13.5px}
+  .todo.done .t{opacity:.4;text-decoration:line-through}
+  .todo .n{font-size:11.5px;color:var(--dim);margin-top:2px}
+
+  .ph{padding:11px 0;border-bottom:1px solid var(--line)}
+  .ph .ja{font-size:15px;font-weight:600}
+  .ph .zh{font-size:12.5px;color:var(--dim);margin-top:2px}
+  .ph .nt{font-size:11.5px;color:var(--accent);margin-top:2px}
+  .grouphead{font-size:12px;color:var(--faint);font-weight:700;margin:18px 0 2px;letter-spacing:.5px}
+
+  .empty{color:var(--faint);font-size:13px;padding:26px 0;text-align:center}
+  footer{margin-top:28px;font-size:11px;color:var(--faint);text-align:center;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hrow">
+      <div class="clock" id="clock">--:--</div>
+      <div class="date" id="date"></div>
+      <div class="spacer"></div>
+      <div class="variants" id="variants"></div>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+  </header>
+  <main id="view"></main>
+  <footer>
+    <div id="trip-title"></div>
+    <div>Built with <a href="https://github.com/fsitao/trip-widget-kit" style="color:var(--next)">trip-widget-kit</a></div>
+  </footer>
+</div>
+
+<!-- Offline fallback data. Replace the {} with your trip JSON, or serve ./trip.json next to this file. -->
+<script id="trip-data" type="application/json">{}</script>
+
+<script>
+"use strict";
+
+/* ═══════════════ constants ═══════════════ */
+const KIND = { sight:"📍", food:"🍽", transit:"🚃", hotel:"🏨", onsen:"♨️", shop:"🛍", rest:"☕️", free:"✨" };
+const MODE = { walk:"🚶 步行", bus:"🚌 巴士", train:"🚃 电车", tram:"🚋 有轨", car:"🚗 开车", taxi:"🚕 出租", ferry:"⛴ 渡轮" };
+const WMO = {0:["☀️","晴"],1:["🌤","晴时多云"],2:["⛅️","多云"],3:["☁️","阴"],45:["🌫","雾"],48:["🌫","雾凇"],
+  51:["🌦","毛毛雨"],53:["🌦","小雨"],55:["🌧","雨"],56:["🌧","冻雨"],57:["🌧","冻雨"],
+  61:["🌦","小雨"],63:["🌧","中雨"],65:["🌧","大雨"],66:["🌧","冻雨"],67:["🌧","冻雨"],
+  71:["🌨","小雪"],73:["🌨","中雪"],75:["❄️","大雪"],77:["❄️","雪粒"],
+  80:["🌦","阵雨"],81:["🌧","阵雨"],82:["⛈","强阵雨"],85:["🌨","阵雪"],86:["❄️","阵雪"],
+  95:["⛈","雷雨"],96:["⛈","雷暴"],99:["⛈","雷暴"]};
+const WEEK_JA = ["日","月","火","水","木","金","土"];
+const TABS = [
+  {id:"now",  label:"现在"},
+  {id:"all",  label:"全程"},
+  {id:"todo", label:"清单"},
+  {id:"food", label:"吃饭"},
+  {id:"move", label:"交通"},
+  {id:"lang", label:"短语"}
+];
+
+/* ═══════════════ time helpers ═══════════════ */
+function partsInTZ(date, tz){
+  const f = new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+  const p={}; for(const x of f.formatToParts(date)) if(x.type!=="literal") p[x.type]=x.value;
+  if(p.hour==="24") p.hour="00";
+  return p;
+}
+const nowTZ = tz => { const p=partsInTZ(new Date(),tz); return {date:`${p.year}-${p.month}-${p.day}`, time:`${p.hour}:${p.minute}`, sec:p.second}; };
+function wallMin(d,t){ const [y,m,dd]=d.split("-").map(Number); const [H,M]=(t||"00:00").split(":").map(Number); return Date.UTC(y,m-1,dd,H,M)/60000; }
+function fmtGap(m){ if(m<0)m=0; if(m<60)return m+" 分钟"; const h=Math.floor(m/60),r=m%60;
+  if(h<24) return r? `${h} 小时 ${r} 分` : `${h} 小时`;
+  const d=Math.floor(h/24); return `${d} 天 ${h%24} 小时`; }
+const weekdayJA = d => { const [y,m,dd]=d.split("-").map(Number); return WEEK_JA[new Date(Date.UTC(y,m-1,dd)).getUTCDay()]; };
+const md = d => d.slice(5).replace("-","/");
+
+/* ═══════════════ state ═══════════════ */
+let TRIP=null, TZ="Asia/Tokyo", VARIANT=null, TAB="now", WX=null, DONE=new Set();
+
+function loadDone(){ try{ DONE=new Set(JSON.parse(localStorage.getItem("twk-done")||"[]")); }catch(e){} }
+function saveDone(){ try{ localStorage.setItem("twk-done",JSON.stringify([...DONE])); }catch(e){} }
+function loadPrefs(){ try{
+  VARIANT = localStorage.getItem("twk-variant") || (TRIP.meta.defaultVariant||null);
+  TAB = localStorage.getItem("twk-tab") || "now";
+}catch(e){} }
+function savePrefs(){ try{ if(VARIANT) localStorage.setItem("twk-variant",VARIANT); localStorage.setItem("twk-tab",TAB); }catch(e){} }
+
+/* ═══════════════ timeline ═══════════════ */
+function timeline(){
+  const out=[];
+  for(const day of TRIP.days) for(const it of day.items){
+    const v = it.variant || "both";
+    if(VARIANT && v!=="both" && v!==VARIANT) continue;
+    out.push({...it, day, startMin:wallMin(day.date,it.start), endMin:wallMin(day.date,it.end||it.start)});
+  }
+  return out.sort((a,b)=>a.startMin-b.startMin);
+}
+function state(){
+  const tl=timeline(), n=nowTZ(TZ), nm=wallMin(n.date,n.time);
+  if(!tl.length) return {phase:"empty",now:n,nowMin:nm,tl};
+  const first=tl[0], last=tl[tl.length-1];
+  if(nm<first.startMin) return {phase:"before",now:n,nowMin:nm,next:first,minsTo:first.startMin-nm,tl};
+  if(nm>last.endMin)   return {phase:"after",now:n,nowMin:nm,tl};
+  let cur=null,prev=null,next=null;
+  for(let i=0;i<tl.length;i++){
+    if(nm>=tl[i].startMin && nm<=tl[i].endMin){ cur=tl[i]; prev=tl[i-1]||null; next=tl[i+1]||null; break; }
+    if(tl[i].startMin>nm){ next=tl[i]; prev=tl[i-1]||null; break; }
+  }
+  const inGap=!cur; if(inGap&&prev) cur=prev;
+  return {phase:"during",now:n,nowMin:nm,current:cur,prev,next,inGap,tl};
+}
+const dayFor = d => TRIP.days.find(x=>x.date===d) || null;
+
+/* ═══════════════ weather ═══════════════ */
+async function weather(geo){
+  if(!geo) return null;
+  const key=`twk-wx-${geo.lat.toFixed(2)}-${geo.lon.toFixed(2)}`;
+  try{ const c=JSON.parse(localStorage.getItem(key)||"null");
+       if(c && Date.now()-c._t < 30*60*1000) return c.d; }catch(e){}
+  const u = "https://api.open-meteo.com/v1/forecast"
+    + `?latitude=${geo.lat}&longitude=${geo.lon}`
+    + "&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,uv_index"
+    + "&hourly=temperature_2m,precipitation_probability,weather_code"
+    + "&daily=temperature_2m_max,temperature_2m_min,uv_index_max"
+    + `&timezone=${encodeURIComponent(TZ)}&forecast_days=2`;
+  try{
+    const d = await (await fetch(u)).json();
+    try{ localStorage.setItem(key,JSON.stringify({_t:Date.now(),d})); }catch(e){}
+    return d;
+  }catch(e){
+    try{ const c=JSON.parse(localStorage.getItem(key)||"null"); return c? c.d : null; }catch(_){ return null; }
+  }
+}
+function hourly(wx,n=8){
+  if(!wx||!wx.hourly) return [];
+  const p=partsInTZ(new Date(),TZ), iso=`${p.year}-${p.month}-${p.day}T${p.hour}:00`;
+  const i0=wx.hourly.time.findIndex(t=>t>=iso); if(i0<0) return [];
+  const out=[];
+  for(let i=i0;i<Math.min(i0+n,wx.hourly.time.length);i++){
+    const c=WMO[wx.hourly.weather_code[i]]||["",""];
+    out.push({h:wx.hourly.time[i].slice(11,13), e:c[0], t:Math.round(wx.hourly.temperature_2m[i]),
+              p:wx.hourly.precipitation_probability? wx.hourly.precipitation_probability[i]:null});
+  }
+  return out;
+}
+const uvLabel = v => v==null?"":(v<3?"低":v<6?"中":v<8?"高":v<11?"很高":"极高");
+
+/* ═══════════════ dom helpers ═══════════════ */
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mapUrl = q => "https://maps.google.com/?q="+encodeURIComponent(q);
+const telUrl = p => "tel:"+String(p).replace(/[^\d+]/g,"");
+
+function itemHTML(it,{isNow=false}={}){
+  const b = it.booking==="required" ? '<span class="pill req">必须预约</span>'
+          : it.booking==="recommended" ? '<span class="pill rec">建议预约</span>' : "";
+  const v = (it.variant && it.variant!=="both") ? `<span class="pill v">方案 ${esc(it.variant)}</span>` : "";
+  const meta=[];
+  if(it.durationMin) meta.push(`约 ${it.durationMin} 分`);
+  if(it.cost)  meta.push(esc(it.cost));
+  if(it.hours) meta.push(esc(it.hours));
+  if(it.phone) meta.push(`<a class="maplink" href="${telUrl(it.phone)}">☎ ${esc(it.phone)}</a>`);
+  if(it.map)   meta.push(`<a class="maplink" href="${mapUrl(it.map)}" target="_blank" rel="noopener">🗺 地图</a>`);
+  if(it.url)   meta.push(`<a class="maplink" href="${esc(it.url)}" target="_blank" rel="noopener">🔗 官网</a>`);
+
+  const hl = (it.highlights&&it.highlights.length)
+    ? `<div class="hl">${it.highlights.map(h=>`<div>${esc(h)}</div>`).join("")}</div>` : "";
+  const tr = it.transit
+    ? `<div class="tr">${MODE[it.transit.mode]||"→"}${it.transit.minutes?` ${it.transit.minutes}分`:""}${it.transit.detail?` · ${esc(it.transit.detail)}`:""}${it.transit.from?` · 上车：${esc(it.transit.from)}`:""}${it.transit.to?` · 下车：${esc(it.transit.to)}`:""}</div>` : "";
+  const wn = it.warn ? `<div class="warn">⚠️ ${esc(it.warn)}</div>` : "";
+
+  return `<div class="it${isNow?" now":""}">
+    <div class="tm">${esc(it.start)}</div>
+    <div class="bd">
+      <div class="ti"><span class="k">${KIND[it.kind]||"📍"}</span><span>${esc(it.title)}</span>${b}${v}</div>
+      ${it.sub?`<div class="meta">${esc(it.sub)}</div>`:""}
+      ${meta.length?`<div class="meta">${meta.join("")}</div>`:""}
+      ${hl}${tr}${wn}
+    </div>
+  </div>`;
+}
+
+/* ═══════════════ views ═══════════════ */
+function viewNow(st){
+  let h="";
+
+  if(st.phase==="before"){
+    const n=st.next;
+    h += `<div class="card hi">
+      <div class="lbl">出发倒计时</div>
+      <div class="big">${fmtGap(st.minsTo)}</div>
+      <div class="sub">${md(n.day.date)}（${weekdayJA(n.day.date)}） ${esc(n.start)} · ${esc(n.title)}</div>
+      <button class="cta" onclick="go('todo')">📋 打开行前清单</button>
+    </div>`;
+  } else if(st.phase==="after"){
+    h += `<div class="card"><div class="big sm">${esc(TRIP.meta.finishedMessage||"おつかれさまでした")}</div>
+      <div class="sub">${esc(TRIP.meta.title)}</div></div>`;
+  } else {
+    const c=st.current;
+    h += `<div class="card hi">
+      <div class="lbl">${st.inGap?"移动中 · 刚结束":"正在进行"}</div>
+      <div class="big sm">${KIND[c.kind]||"📍"} ${esc(c.title)}</div>
+      <div class="sub">${esc(c.start)}${c.end?"–"+esc(c.end):""}${c.sub?" · "+esc(c.sub):""}</div>
+      ${c.map?`<a class="cta" href="${mapUrl(c.map)}" target="_blank" rel="noopener">🗺 在地图中打开</a>`:""}
+    </div>`;
+  }
+
+  // weather
+  h += `<div id="wx"></div>`;
+
+  // prev / next
+  if(st.phase==="during"){
+    h += `<div class="card">`;
+    if(st.prev && st.prev!==st.current) h += `<div class="lbl">上一步</div>${itemHTML(st.prev)}`;
+    if(st.next){
+      h += `<div class="lbl" style="margin-top:8px">下一步 · ${fmtGap(st.next.startMin-st.nowMin)}后</div>${itemHTML(st.next,{isNow:true})}`;
+    }
+    h += `</div>`;
+  } else if(st.phase==="before" && st.next){
+    h += `<div class="card"><div class="lbl">第一站</div>${itemHTML(st.next)}</div>`;
+  }
+
+  // today's remaining
+  const today = st.now.date;
+  const rest = st.tl.filter(i=>i.day.date===today && i.startMin>st.nowMin);
+  if(rest.length){
+    h += `<div class="card"><div class="lbl">今天剩下的</div>${rest.map(i=>itemHTML(i)).join("")}</div>`;
+  }
+
+  const urgent=(TRIP.todos||[]).filter(t=>t.urgent && !DONE.has(t.id||t.text));
+  if(urgent.length){
+    h += `<div class="card"><div class="lbl">还没做完 · ${urgent.length} 项</div>${urgent.map(todoHTML).join("")}</div>`;
+  }
+  return h;
+}
+
+function viewAll(st){
+  return TRIP.days.map(day=>{
+    const items = day.items.filter(it=>{
+      const v=it.variant||"both"; return !VARIANT || v==="both" || v===VARIANT;
+    });
+    if(!items.length) return "";
+    const isToday = day.date===st.now.date;
+    return `<section class="day">
+      <div class="dayhead"><b>${md(day.date)}（${weekdayJA(day.date)}）</b>
+        <span>${esc(day.label||"")}${day.base?" · "+esc(day.base):""}</span>
+        ${isToday?'<span class="pill rec">今天</span>':""}</div>
+      ${day.note?`<div class="daynote">${esc(day.note)}</div>`:""}
+      ${day.warn?`<div class="warn">⚠️ ${esc(day.warn)}</div>`:""}
+      <div class="card">${items.map(it=>itemHTML({...it,day},{isNow:isToday&&st.current&&st.current.title===it.title})).join("")}</div>
+    </section>`;
+  }).join("") || `<div class="empty">这个方案下没有行程</div>`;
+}
+
+function todoHTML(t){
+  const id = t.id || t.text;
+  const done = DONE.has(id);
+  return `<label class="todo${t.urgent?" u":""}${done?" done":""}">
+    <input type="checkbox" ${done?"checked":""} onchange="toggleTodo(${JSON.stringify(id).replace(/"/g,"&quot;")})">
+    <span class="t">${t.icon?esc(t.icon)+" ":""}${esc(t.text)}
+      ${t.phone?` <a class="maplink" href="${telUrl(t.phone)}">☎ ${esc(t.phone)}</a>`:""}
+      ${t.url?` <a class="maplink" href="${esc(t.url)}" target="_blank" rel="noopener">🔗</a>`:""}
+      ${t.note?`<div class="n">${esc(t.note)}</div>`:""}
+    </span>
+  </label>`;
+}
+function viewTodo(){
+  const list = TRIP.todos||[];
+  if(!list.length) return `<div class="empty">没有待办</div>`;
+  const left = list.filter(t=>!DONE.has(t.id||t.text)).length;
+  return `<div class="card"><div class="lbl">行前清单 · 还剩 ${left} / ${list.length}</div>
+    ${list.map(todoHTML).join("")}</div>`;
+}
+
+function viewKind(kinds, empty){
+  const rows=[];
+  for(const day of TRIP.days) for(const it of day.items){
+    const v=it.variant||"both"; if(VARIANT && v!=="both" && v!==VARIANT) continue;
+    if(kinds.includes(it.kind)) rows.push({...it,day});
+  }
+  if(!rows.length) return `<div class="empty">${empty}</div>`;
+  let out="", last="";
+  for(const r of rows){
+    if(r.day.date!==last){ last=r.day.date;
+      out += `<div class="grouphead">${md(last)}（${weekdayJA(last)}） ${esc(r.day.label||"")}</div>`; }
+    out += `<div class="card" style="margin:6px 0">${itemHTML(r)}</div>`;
+  }
+  return out;
+}
+
+function viewLang(){
+  const ps = TRIP.phrases||[];
+  if(!ps.length) return `<div class="empty">没有收录短语</div>`;
+  const groups = {};
+  for(const p of ps) (groups[p.group||"其他"] ||= []).push(p);
+  return Object.entries(groups).map(([g,list])=>`
+    <div class="grouphead">${esc(g)}</div>
+    <div class="card">${list.map(p=>`<div class="ph">
+      <div class="ja">${esc(p.local)}</div>
+      ${p.reading?`<div class="zh">${esc(p.reading)}</div>`:""}
+      <div class="zh">${esc(p.translation)}</div>
+      ${p.note?`<div class="nt">${esc(p.note)}</div>`:""}
+    </div>`).join("")}</div>`).join("");
+}
+
+/* ═══════════════ render ═══════════════ */
+function renderWeatherInto(el, wx, day){
+  if(!wx||!wx.current){ el.innerHTML=""; return; }
+  const c=wx.current, d=wx.daily, code=WMO[c.weather_code]||["",""];
+  const hs=hourly(wx);
+  el.innerHTML = `
+    <div class="wxhead"><span class="dot"></span>${code[0]} ${esc(code[1])}
+      ${day&&day.base?" · "+esc(day.base):""}
+      ${d?` · ${Math.round(d.temperature_2m_min[0])}° / ${Math.round(d.temperature_2m_max[0])}°`:""}</div>
+    <div class="wxgrid">
+      <div class="wxcell"><div class="wxv">${Math.round(c.temperature_2m)}<small>°</small></div><div class="wxk">气温</div></div>
+      <div class="wxcell"><div class="wxv">${Math.round(c.apparent_temperature)}<small>°</small></div><div class="wxk">体感</div></div>
+      <div class="wxcell"><div class="wxv">${c.uv_index!=null?Number(c.uv_index).toFixed(1):"–"}</div><div class="wxk">UV ${uvLabel(c.uv_index)}</div></div>
+      <div class="wxcell"><div class="wxv">${Math.round(c.relative_humidity_2m)}<small>%</small></div><div class="wxk">湿度</div></div>
+    </div>
+    ${hs.length?`<div class="hours">${hs.map(h=>`<div class="hr">
+        <div class="h">${h.h}時</div><div class="e">${h.e}</div><div class="t">${h.t}°</div>
+        ${h.p!=null?`<div class="p">${h.p}%</div>`:""}</div>`).join("")}</div>`:""}`;
+}
+
+async function render(){
+  const st = state();
+
+  // clock
+  const p = partsInTZ(new Date(), TZ);
+  document.getElementById("clock").textContent = `${p.hour}:${p.minute}`;
+  document.getElementById("date").textContent = `${p.month}月${p.day}日（${weekdayJA(st.now.date)}）`;
+
+  const view=document.getElementById("view");
+  view.innerHTML =
+      TAB==="now"  ? viewNow(st)
+    : TAB==="all"  ? viewAll(st)
+    : TAB==="todo" ? viewTodo()
+    : TAB==="food" ? viewKind(["food"],"没有餐饮安排")
+    : TAB==="move" ? viewKind(["transit"],"没有交通安排")
+    : TAB==="lang" ? viewLang()
+    : "";
+
+  const wxEl = document.getElementById("wx");
+  if(wxEl){
+    const day = st.phase==="before" ? (st.next? st.next.day : TRIP.days[0]) : dayFor(st.now.date) || TRIP.days[0];
+    const geo = (st.current&&st.current.geo) || (day&&day.geo) || null;
+    if(WX===null || WX.geoKey !== JSON.stringify(geo)){
+      const wx = await weather(geo);
+      WX = { geoKey: JSON.stringify(geo), wx };
+    }
+    renderWeatherInto(wxEl, WX.wx, day);
+  }
+}
+
+function buildChrome(){
+  document.getElementById("trip-title").textContent =
+    `${TRIP.meta.title}${TRIP.meta.subtitle? " · "+TRIP.meta.subtitle : ""}`;
+  document.title = TRIP.meta.title;
+
+  const vs=document.getElementById("variants");
+  const list=TRIP.meta.variants||[];
+  vs.innerHTML = list.map(v=>`<button data-v="${esc(v.id)}" aria-pressed="${v.id===VARIANT}">${esc(v.label)}</button>`).join("");
+  vs.onclick = e => { const b=e.target.closest("button"); if(!b) return;
+    VARIANT=b.dataset.v; savePrefs(); buildChrome(); render(); };
+  vs.style.display = list.length ? "" : "none";
+
+  const tb=document.getElementById("tabs");
+  tb.innerHTML = TABS.map(t=>`<button data-t="${t.id}" aria-pressed="${t.id===TAB}">${t.label}</button>`).join("");
+  tb.onclick = e => { const b=e.target.closest("button"); if(!b) return; go(b.dataset.t); };
+}
+function go(tab){ TAB=tab; savePrefs(); buildChrome(); render(); window.scrollTo({top:0,behavior:"smooth"}); }
+function toggleTodo(id){ DONE.has(id)?DONE.delete(id):DONE.add(id); saveDone(); render(); }
+window.go=go; window.toggleTodo=toggleTodo;
+
+/* ═══════════════ boot ═══════════════ */
+async function boot(){
+  let data=null;
+  try{ const r=await fetch("./trip.json",{cache:"no-cache"}); if(r.ok) data=await r.json(); }catch(e){}
+  if(!data || !data.meta){
+    try{ data=JSON.parse(document.getElementById("trip-data").textContent); }catch(e){}
+  }
+  if(!data || !data.meta){
+    document.getElementById("view").innerHTML =
+      `<div class="card"><b>没有找到行程数据</b>
+       <div class="sub" style="margin-top:8px">把 trip.json 放在这个 HTML 旁边，或把 JSON 粘进页面底部的
+       <code>&lt;script id="trip-data"&gt;</code> 里。</div></div>`;
+    return;
+  }
+  TRIP=data; TZ=TRIP.meta.timezone||"Asia/Tokyo";
+  loadDone(); loadPrefs(); buildChrome(); await render();
+
+  setInterval(render, 30*1000);
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden) render(); });
+}
+boot();
+</script>
+</body>
+</html>

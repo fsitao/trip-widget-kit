@@ -1,0 +1,599 @@
+{
+  "$schema": "./trip.schema.json",
+
+  "meta": {
+    "id": "kanazawa-obon-2026",
+    "title": "金沢・富山・白川郷 お盆5日",
+    "subtitle": "2026/8/8（土）– 8/12（水）",
+    "timezone": "Asia/Tokyo",
+    "lang": "zh",
+    "startDate": "2026-08-08",
+    "endDate": "2026-08-12",
+    "webUrl": "",
+    "dataUrl": "",
+    "finishedMessage": "おつかれさまでした",
+    "variants": [
+      { "id": "A", "label": "A 全程车", "desc": "8/9–8/12 全程租车，8/12 可加一个加贺半日" },
+      { "id": "B", "label": "B 2天车", "desc": "只租 8/9、8/10 两天，8/11–8/12 步行 + 电车" }
+    ],
+    "defaultVariant": "B"
+  },
+
+  "todos": [
+    { "id": "myoryuji", "icon": "☎️", "text": "妙立寺（忍者寺）预约 8/11 15:00", "phone": "076-241-0888", "urgent": true,
+      "note": "受付 8:30–17:00・英語可" },
+    { "id": "kikunoyu", "icon": "☎️", "text": "菊の湯 确认 8/12（水）是否休业", "phone": "0761-78-4026", "urgent": true },
+    { "id": "shinkansen", "icon": "🚄", "text": "8/12 返程新幹線 指定席（えきねっと）", "urgent": true },
+    { "id": "rentacar", "icon": "🚗", "text": "租车预约（金沢駅西口）", "urgent": true },
+    { "id": "kanazawa21", "icon": "🎟", "text": "金沢21世紀美術館 线上票（8/11 分）", "url": "https://www.e-tix.jp/kanazawa21/" },
+    { "id": "hotel", "icon": "🏨", "text": "跟酒店确认停车位 + 行李寄存" },
+    { "id": "kaiseki", "icon": "🍽", "text": "若要正式怀石 → 大友楼 / つば甚 提前 2–3 日" },
+    { "id": "road", "icon": "📱", "text": "出发前查一次「石川みち情報ネット」道路规制", "url": "https://douro.pref.ishikawa.lg.jp/" }
+  ],
+
+  "days": [
+    {
+      "date": "2026-08-08",
+      "label": "抵达日",
+      "base": "金沢市内",
+      "geo": { "lat": 36.5613, "lon": 136.6562 },
+      "note": "黄昏的金泽最好看。今天不租车，全部步行。",
+      "items": [
+        {
+          "start": "15:00", "end": "15:20",
+          "title": "金沢駅 着", "sub": "鼓門・もてなしドーム",
+          "kind": "transit", "map": "金沢駅 鼓門 金沢市 石川県",
+          "durationMin": 20,
+          "highlights": ["出站先在东口（兼六園口）拍鼓门", "人最少的时机是雨后——玻璃穹顶会反光"],
+          "transit": { "mode": "train", "detail": "北陸新幹線「かがやき／はくたか」東京→金沢 約2h30m", "to": "兼六園口（東口）" }
+        },
+        {
+          "start": "15:30", "end": "16:00",
+          "title": "酒店 check-in", "sub": "近江町市場そば",
+          "kind": "hotel", "durationMin": 30,
+          "highlights": ["放行李、换轻装", "8月金泽 35℃前後、湿度极高——带手拭 tenugui + 电解质饮料"]
+        },
+        {
+          "start": "16:00", "end": "17:00",
+          "title": "近江町市場", "sub": "本地人的采买时段",
+          "kind": "shop", "map": "近江町市場 金沢市 石川県",
+          "durationMin": 60, "hours": "多数店铺 9:00–17:00",
+          "highlights": [
+            "下午4点后鲜鱼摊开始「見切り」清仓——这是本地人买刺身的时间",
+            "中午 11–14 点是给游客的时间，价格和拥挤度都最差"
+          ],
+          "transit": { "mode": "walk", "minutes": 3, "detail": "从酒店步行" }
+        },
+        {
+          "start": "17:00", "end": "17:40",
+          "title": "主計町茶屋街", "sub": "かずえまちちゃやがい",
+          "kind": "sight", "map": "主計町茶屋街 金沢市 石川県",
+          "durationMin": 40,
+          "highlights": [
+            "⭐ 本地私藏：比东茶屋街小、游客少一半",
+            "浅野川边的石板路，两侧是现役料亭",
+            "务必走「暗がり坂」——旧时旦那们偷偷去茶屋的暗道"
+          ],
+          "transit": { "mode": "walk", "minutes": 8, "detail": "近江町市場 → 浅野川沿い" }
+        },
+        {
+          "start": "17:40", "end": "18:30",
+          "title": "ひがし茶屋街 黄昏", "sub": "东茶屋街",
+          "kind": "sight", "map": "ひがし茶屋街 金沢市 石川県",
+          "durationMin": 50,
+          "highlights": [
+            "⭐ 关键在时间：傍晚 17:30 后旅行团散去，格子窗透出灯光才是这里最美的时刻",
+            "白天来是人挤人——很多攻略不写这一点"
+          ],
+          "warn": "不要中午来。",
+          "transit": { "mode": "walk", "minutes": 6, "detail": "主計町 → 浅野川大橋 → 東山" }
+        },
+        {
+          "start": "18:30", "end": "20:00",
+          "title": "晩ごはん — 高砂（おでん）", "sub": "ひがし茶屋街近く・老舗",
+          "kind": "food", "map": "おでん高砂 金沢市 石川県",
+          "durationMin": 90, "hours": "夕方〜",
+          "highlights": ["汁が澄んでいる系", "必点：車麸・赤巻・ふかし・ばい貝"]
+        },
+        {
+          "start": "20:00", "end": "20:40",
+          "title": "浅野川大橋 散歩 or 回酒店休息",
+          "kind": "rest", "map": "浅野川大橋 金沢市 石川県",
+          "durationMin": 40,
+          "highlights": ["新幹線疲劳，第一天不要硬撑"]
+        }
+      ]
+    },
+
+    {
+      "date": "2026-08-09",
+      "label": "富山一日",
+      "base": "高岡・富山",
+      "geo": { "lat": 36.7541, "lon": 137.0256 },
+      "note": "海 · 玻璃 · 北前船。这一天最「本地」的一站是岩瀬。",
+      "items": [
+        {
+          "start": "08:30", "end": "08:50",
+          "title": "金沢駅西口 取车 → 出発（北陸道）",
+          "kind": "transit", "map": "金沢駅西口 レンタカー 金沢市",
+          "durationMin": 20,
+          "highlights": ["取车时务必确认 ETC 卡：「ETCカードは付いていますか？」"],
+          "transit": { "mode": "car", "detail": "北陸自動車道 金沢西IC → 高岡IC 約60分" }
+        },
+        {
+          "start": "09:40", "end": "10:20",
+          "title": "雨晴海岸", "sub": "あまはらしかいがん",
+          "kind": "sight", "map": "雨晴海岸 高岡市 富山県",
+          "durationMin": 40,
+          "highlights": [
+            "日本唯一能「隔着海看 3000m 级雪山」的海岸——立山連峰浮在富山湾上",
+            "夏天看到雪山的概率低（雾霾），但海 + 女岩 + 氷見線电车贴海过桥的画面本身就值"
+          ],
+          "warn": "夏季能见度低，别抱太大期待。"
+        },
+        {
+          "start": "10:30", "end": "11:00",
+          "title": "道の駅 雨晴", "sub": "二楼展望台咖啡",
+          "kind": "rest", "map": "道の駅 雨晴 高岡市 富山県",
+          "durationMin": 30, "hours": "9:00–17:00",
+          "highlights": ["坐在二楼喝咖啡等氷見線列车经过"],
+          "transit": { "mode": "walk", "minutes": 3 }
+        },
+        {
+          "start": "11:15", "end": "12:15",
+          "title": "瑞龍寺 / 高岡大仏", "sub": "国宝伽藍",
+          "kind": "sight", "map": "瑞龍寺 高岡市 富山県",
+          "durationMin": 60, "cost": "拝観 500円",
+          "highlights": [
+            "⭐ 加賀藩3代・前田利常所建，国宝级伽藍，但游客极少",
+            "山門・佛殿・法堂 一直线的伽藍配置，是江户初期禅宗建筑的教科书",
+            "顺路 5 分钟车程可看高岡大仏"
+          ],
+          "transit": { "mode": "car", "minutes": 15, "detail": "雨晴 → 高岡市街" }
+        },
+        {
+          "start": "12:15", "end": "13:15",
+          "title": "昼食 — 白えび亭 or 西町大喜",
+          "kind": "food", "map": "白えび亭 富山駅",
+          "durationMin": 60,
+          "highlights": [
+            "白えび亭：富山湾白虾天丼，站内店，快",
+            "西町大喜：富山ブラック 发源店，超咸的黑汤拉面——⭐ 本地怪食，做好心理准备"
+          ],
+          "transit": { "mode": "car", "minutes": 25, "detail": "高岡 → 富山市街" }
+        },
+        {
+          "start": "13:30", "end": "14:45",
+          "title": "富山県美術館（TAD）",
+          "kind": "sight", "map": "富山県美術館 TAD",
+          "durationMin": 75,
+          "geo": { "lat": 36.6959, "lon": 137.2137 },
+          "highlights": [
+            "收藏毕加索・夏加尔",
+            "⭐ 屋上「オノマトペの屋根」免费开放，能眺望立山連峰——很多人只逛室内就走了"
+          ],
+          "warn": "水曜休館（本行程 8/12 是周三，所以富山必须排在 8/9 或 8/10）。"
+        },
+        {
+          "start": "15:00", "end": "16:30",
+          "title": "岩瀬（いわせ）", "sub": "北前船 廻船問屋街",
+          "kind": "sight", "map": "岩瀬大町通り 富山市 岩瀬",
+          "durationMin": 90,
+          "highlights": [
+            "⭐⭐ 本行程最「本地」的一站，几乎没有中国游客",
+            "森家（国重文・廻船問屋邸）——看江户末期海运商人的家怎么造",
+            "桝田酒造店「満寿泉」——日本清酒界的名门，可试饮・买酒",
+            "沿街几家 ガラス工房，富山是日本玻璃艺术之都"
+          ],
+          "transit": { "mode": "car", "minutes": 20, "detail": "富山市街 → 岩瀬。无车时：富山駅前から富山港線（路面電車直通）約25分「競輪場前」下車" }
+        },
+        {
+          "start": "16:30", "end": "17:15",
+          "title": "富山市ガラス美術館", "sub": "隈研吾 设计",
+          "kind": "sight", "map": "富山市ガラス美術館",
+          "durationMin": 45,
+          "highlights": ["建筑本身值得看：木格栅中庭一路通到顶", "5–6F 常设部分免费"],
+          "transit": { "mode": "car", "minutes": 20 }
+        },
+        {
+          "start": "18:30", "end": "18:45",
+          "title": "金沢 着",
+          "kind": "transit",
+          "durationMin": 15,
+          "transit": { "mode": "car", "minutes": 60, "detail": "北陸道 富山IC → 金沢西IC 約1時間" }
+        }
+      ]
+    },
+
+    {
+      "date": "2026-08-10",
+      "label": "白川郷 + 五箇山",
+      "base": "白川郷・五箇山",
+      "geo": { "lat": 36.2578, "lon": 136.9063 },
+      "note": "这天 21世紀美術館休館，正好出城。关键是早出发。",
+      "warn": "お盆期间白川郷停车场排队会堵到国道156号上。8:30 前到就基本不用等。",
+      "items": [
+        {
+          "start": "07:00", "end": "07:15",
+          "title": "金沢 出発", "sub": "越早越好",
+          "kind": "transit",
+          "durationMin": 15,
+          "highlights": ["⭐⭐ 不是夸张：8:30 后到白川郷，光排停车场就要 40 分钟"],
+          "transit": { "mode": "car", "detail": "北陸道 → 東海北陸道 白川郷IC 約75分" }
+        },
+        {
+          "start": "08:15", "end": "08:30",
+          "title": "白川郷 着 — せせらぎ公園駐車場",
+          "kind": "transit", "map": "せせらぎ公園駐車場 白川村",
+          "durationMin": 15, "cost": "普通車 1,000円",
+          "highlights": ["2026年11月前无需预约（只有12月〜1月冬季点灯期才要）"]
+        },
+        {
+          "start": "08:30", "end": "09:20",
+          "title": "和田家", "sub": "国指定重要文化財",
+          "kind": "sight", "map": "和田家 白川郷 白川村",
+          "durationMin": 50, "hours": "9:00–17:00",
+          "highlights": [
+            "白川郷现存最大的合掌造，江户中期建造",
+            "开门最早的少数几家——趁人少先进去"
+          ]
+        },
+        {
+          "start": "09:30", "end": "10:20",
+          "title": "天守閣展望台", "sub": "荻町城跡",
+          "kind": "sight", "map": "荻町城跡展望台 白川郷 白川村",
+          "durationMin": 50,
+          "highlights": [
+            "⭐ 明信片视角就是这里",
+            "步行上去 15 分钟（有シャトルバス但お盆要排队）",
+            "早上是顺光，比下午拍得好"
+          ]
+        },
+        {
+          "start": "10:30", "end": "11:10",
+          "title": "明善寺 庫裡 / 今藤商店",
+          "kind": "sight", "map": "明善寺郷土館 白川郷 白川村",
+          "durationMin": 40,
+          "highlights": ["明善寺：连本堂・庫裡・鐘楼門都是合掌造，全日本仅此一处", "今藤商店的どぶろく風味ソフト是本地小孩的记忆"]
+        },
+        {
+          "start": "11:15", "end": "11:45",
+          "title": "白川郷 発 → 五箇山",
+          "kind": "transit",
+          "durationMin": 30,
+          "transit": { "mode": "car", "minutes": 30, "detail": "東海北陸道 白川郷IC → 五箇山IC" }
+        },
+        {
+          "start": "11:45", "end": "12:25",
+          "title": "菅沼 合掌造り集落",
+          "kind": "sight", "map": "菅沼合掌造り集落 南砺市 富山県",
+          "durationMin": 40, "cost": "駐車 1,000円",
+          "highlights": [
+            "⭐ 只有 9 栋，5 分钟就能走完",
+            "但正因为小而完整，游客只有白川郷的 1/10",
+            "五箇山IC 下来 2 分钟就到"
+          ]
+        },
+        {
+          "start": "12:30", "end": "13:20",
+          "title": "昼食 — 拾遍舎（じっぺんしゃ）",
+          "kind": "food", "map": "拾遍舎 五箇山 相倉",
+          "durationMin": 50,
+          "highlights": ["五箇山豆腐——硬到能用绳子捆起来", "山菜そば。相倉集落入口"],
+          "warn": "卖完即打烊。"
+        },
+        {
+          "start": "13:30", "end": "14:50",
+          "title": "相倉 合掌造り集落",
+          "kind": "sight", "map": "相倉合掌造り集落 南砺市 富山県",
+          "durationMin": 80, "cost": "駐車 1,000円",
+          "highlights": [
+            "⭐⭐ 三处里我个人最推的一处",
+            "20 栋合掌屋 + 稻田 + 环抱的山，几乎还是村子本来的样子",
+            "一定要上展望台（步行 10 分钟）看全景"
+          ]
+        },
+        {
+          "start": "15:00", "end": "15:40",
+          "title": "村上家", "sub": "400年古民家",
+          "kind": "sight", "map": "村上家 五箇山 南砺市上梨 富山県",
+          "durationMin": 40, "cost": "1,000円",
+          "highlights": [
+            "⭐ 主人会现场唱「こきりこ節」并示范ささら舞",
+            "这十分钟是我带团时客人反应最好的十分钟——只有真的进去才看得到"
+          ]
+        },
+        {
+          "start": "16:30", "end": "16:45",
+          "title": "金沢 着",
+          "kind": "transit",
+          "durationMin": 15,
+          "transit": { "mode": "car", "minutes": 75, "detail": "回程走 五箇山IC → 小矢部砺波JCT → 北陸道 更顺" }
+        },
+        {
+          "start": "18:30", "end": "20:30",
+          "title": "晩ごはん — おでん居酒屋 三幸 本店",
+          "kind": "food", "map": "おでん居酒屋 三幸 本店 金沢市",
+          "durationMin": 120, "hours": "16:00–21:30 L.O.",
+          "highlights": [
+            "⭐ 本地人的おでん居酒屋：おでん + 刺身 + 地酒",
+            "日曜・祝日休 → 8/9(日)・8/11(祝) 都去不了，今天(月)是最佳日"
+          ],
+          "warn": "卖完即打烊，早点去。"
+        }
+      ]
+    },
+
+    {
+      "date": "2026-08-11",
+      "label": "金泽市内全日",
+      "base": "金沢市内",
+      "geo": { "lat": 36.5613, "lon": 136.6562 },
+      "note": "山の日（祝日）。高速和景区停车场最挤，这天绝对不要出城——用脚走。",
+      "items": [
+        {
+          "start": "05:30", "end": "06:45",
+          "title": "兼六園 早朝無料開園",
+          "kind": "sight", "map": "兼六園 金沢市 石川県",
+          "durationMin": 75, "cost": "無料（4/1–8/31 は 4:00–6:45）",
+          "highlights": [
+            "⭐⭐⭐ 本行程性价比最高的一件事",
+            "日出后的兼六園没有游客、没有喇叭，只有当地老人在遛弯和做体操",
+            "霞ヶ池的倒影只有这个时段拍得到",
+            "很多住了三晚的游客完全不知道有这回事"
+          ],
+          "warn": "入口只有 蓮池門口・随身坂口 两处；须在有料开园 15 分钟前离场。",
+          "transit": { "mode": "walk", "minutes": 25, "detail": "近江町 → 兼六園。清晨没有巴士，走过去正好醒神" }
+        },
+        {
+          "start": "07:00", "end": "08:30",
+          "title": "早餐 — 東出珈琲店",
+          "kind": "food", "map": "東出珈琲店 金沢市 近江町",
+          "durationMin": 90, "hours": "8:00 開店",
+          "highlights": [
+            "1955年創業，近江町市場里的老喫茶",
+            "深煎自家焙煎配トースト。⭐ 比排海鲜丼舒服得多"
+          ]
+        },
+        {
+          "start": "09:00", "end": "10:00",
+          "title": "金沢城公園 + 玉泉院丸庭園",
+          "kind": "sight", "map": "金沢城公園",
+          "durationMin": 60, "cost": "菱櫓・五十間長屋 320円",
+          "highlights": [
+            "多数游客只逛兼六園就走了，城公园反而清静",
+            "⭐ 玉泉院丸庭園 免费且几乎无人——立体的假山水，和兼六園完全不同的路数"
+          ],
+          "transit": { "mode": "walk", "minutes": 5, "detail": "兼六園 → 石川門" }
+        },
+        {
+          "start": "10:00", "end": "12:00",
+          "title": "金沢21世紀美術館",
+          "kind": "sight", "map": "金沢21世紀美術館",
+          "geo": { "lat": 36.5609, "lon": 136.6585 },
+          "durationMin": 120,
+          "hours": "展覧会ゾーン 10:00–18:00（金・土は20:00まで）／交流ゾーン 9:00–22:00・免费",
+          "cost": "コレクション展 450円 / 特別展 1,200円",
+          "booking": "recommended",
+          "url": "https://www.e-tix.jp/kanazawa21/",
+          "highlights": [
+            "《スイミング・プール》的「水下部分」需要展覧会ゾーン门票——买 450円 的コレクション展票就够",
+            "免费的交流ゾーン 也有《Colour activity house》等作品",
+            "お盆当日券排长队，提前线上买"
+          ],
+          "warn": "月曜休館（8月休館日：3・10・17・24・31）。今天是火曜，正常营业。",
+          "transit": { "mode": "walk", "minutes": 10, "detail": "金沢城 → 広坂。巴士：金沢駅兼六園口(東口) 3番・8番乗り場 →「広坂・21世紀美術館」下車すぐ" }
+        },
+        {
+          "start": "12:00", "end": "13:30",
+          "title": "昼食 — 壺屋壷亭（治部煮）",
+          "kind": "food", "map": "壺屋壷亭 金沢市 兼六園",
+          "durationMin": 90, "cost": "昼 2,000–3,000円",
+          "highlights": ["兼六園附近，治部煮定食扎实且价格合理", "游客和本地人各半，不会有表演感"]
+        },
+        {
+          "start": "13:30", "end": "15:00",
+          "title": "長町武家屋敷跡",
+          "kind": "sight", "map": "長町武家屋敷跡 金沢市",
+          "durationMin": 90,
+          "highlights": [
+            "土墙 + 用水渠，冬天会给土墙盖「薦掛け」草席",
+            "⭐ 野村家（庭园被米其林绿色指南评 2 星，550円）",
+            "⭐ 金沢市足軽資料館 免费——看的是「下级武士」怎么住，比大宅有意思得多"
+          ],
+          "transit": { "mode": "walk", "minutes": 12, "detail": "広坂 → 香林坊 → 長町" }
+        },
+        {
+          "start": "15:00", "end": "15:50",
+          "title": "妙立寺（忍者寺）",
+          "kind": "sight", "map": "妙立寺 忍者寺 金沢市 石川県",
+          "durationMin": 50, "cost": "大人 1,200円 / 小学生 800円",
+          "phone": "076-241-0888",
+          "booking": "required",
+          "highlights": [
+            "机关暗道・落穴・隐藏楼梯——加賀藩伪装成寺庙的防卫据点",
+            "所要約40分の案内制、勝手に歩けない"
+          ],
+          "warn": "完全预约制！☎ 076-241-0888（受付 8:30–17:00・英語可）。未就学児拝観不可。无停车场。",
+          "transit": { "mode": "walk", "minutes": 15, "detail": "長町 → 犀川大橋 → 寺町。巴士：香林坊から「広小路」下車 徒歩5分" }
+        },
+        {
+          "start": "16:00", "end": "16:40",
+          "title": "にし茶屋街 + 甘納豆かわむら",
+          "kind": "shop", "map": "にし茶屋街 金沢市",
+          "durationMin": 40,
+          "highlights": [
+            "三个茶屋街里最小最安静，几乎没有旅行团",
+            "甘納豆かわむら 是本地人送礼首选，不是给游客的伴手礼"
+          ],
+          "transit": { "mode": "walk", "minutes": 4 }
+        },
+        {
+          "start": "17:00", "end": "18:00",
+          "title": "鈴木大拙館 / 寺町寺院群",
+          "kind": "sight", "map": "鈴木大拙館 金沢市",
+          "durationMin": 60, "cost": "310円",
+          "highlights": [
+            "⭐⭐ 谷口吉生设计，「水鏡の庭」——全金泽最安静的地方",
+            "雨天加分：水面被雨点打出的涟漪是设计的一部分"
+          ],
+          "warn": "17:00 最終入館，别踩点。",
+          "transit": { "mode": "walk", "minutes": 20, "detail": "にし茶屋街 → W坂 → 本多町" }
+        },
+        {
+          "start": "18:30", "end": "20:30",
+          "title": "晩ごはん — 金澤おでん 赤玉 本店",
+          "kind": "food", "map": "金澤おでん 赤玉本店 片町",
+          "durationMin": 120, "hours": "12:00–15:00 / 16:00–23:00",
+          "highlights": ["片町。金泽おでん的代表", "必点：車麸・ふかし（すり身）・赤巻"],
+          "warn": "月曜定休 → 8/10 去不了，所以排在今天。"
+        }
+      ]
+    },
+
+    {
+      "date": "2026-08-12",
+      "label": "加賀温泉郷 半日 → 返程",
+      "base": "加賀・山中温泉",
+      "geo": { "lat": 36.2469, "lon": 136.3732 },
+      "note": "方案 A（有车）走加贺；方案 B（无车）留在金泽收尾。",
+      "warn": "富山県美術館 水曜休館（所以富山不能放这天）。",
+      "items": [
+        {
+          "start": "08:00", "end": "08:30",
+          "title": "酒店 check-out", "sub": "行李寄存 or 直接放车上",
+          "kind": "hotel", "variant": "both", "durationMin": 30
+        },
+
+        {
+          "start": "08:30", "end": "09:30",
+          "title": "金沢 出発（北陸道 金沢西IC → 加賀IC）",
+          "kind": "transit", "variant": "A", "durationMin": 60,
+          "transit": { "mode": "car", "minutes": 60 }
+        },
+        {
+          "start": "09:30", "end": "10:45",
+          "title": "那谷寺（なたでら）",
+          "kind": "sight", "variant": "A", "map": "那谷寺 小松市 石川県",
+          "durationMin": 75, "cost": "拝観料 600円前後（请官网确认）",
+          "highlights": [
+            "717年開創。奇岩遊仙境 + 苔庭",
+            "松尾芭蕉《奥の細道》里写过这里",
+            "⭐ 远比兼六園安静，同样是名园级别的庭"
+          ]
+        },
+        {
+          "start": "11:15", "end": "12:30",
+          "title": "鶴仙渓 遊歩道",
+          "kind": "sight", "variant": "A", "map": "鶴仙渓遊歩道 山中温泉",
+          "durationMin": 75,
+          "highlights": [
+            "⭐⭐ 黒谷橋 → あやとりはし → こおろぎ橋 全长 1.3km",
+            "溪谷里比市区凉 5 度，夏天走这段是享受不是任务",
+            "中途「川床」可以喝抹茶（4月〜10月限定）"
+          ],
+          "transit": { "mode": "car", "minutes": 30, "detail": "那谷寺 → 山中温泉" }
+        },
+        {
+          "start": "12:30", "end": "13:30",
+          "title": "昼食 — ゆげ街道",
+          "kind": "food", "variant": "A", "map": "ゆげ街道 山中温泉",
+          "durationMin": 60,
+          "highlights": ["温泉街的蕎麦・定食屋", "⭐ 東山ボヌール 是本地文青据点的小咖啡馆"]
+        },
+        {
+          "start": "13:30", "end": "14:30",
+          "title": "総湯 菊の湯",
+          "kind": "onsen", "variant": "A", "map": "山中温泉 総湯 菊の湯",
+          "durationMin": 60, "cost": "大人 500円", "hours": "6:45–22:00",
+          "phone": "0761-78-4026",
+          "highlights": [
+            "1300 年历史的共同浴场，男湯・女湯分两栋",
+            "本地人拿着脸盆来泡的那种，不是给游客的设施",
+            "旁边「山中座」可看山中節・木地挽き実演"
+          ],
+          "warn": "🔴 定休：第2・4火曜（祝日の場合は翌日休み）。8/11 是山の日 + 第2火曜 → 休日很可能顺延到 8/12！务必先打 0761-78-4026。替代：山代温泉 古総湯 / 粟津温泉総湯。"
+        },
+        {
+          "start": "15:30", "end": "16:00",
+          "title": "金沢駅 着 → 还车",
+          "kind": "transit", "variant": "A", "durationMin": 30,
+          "highlights": ["还车至少留 30 分钟缓冲"]
+        },
+
+        {
+          "start": "08:30", "end": "09:30",
+          "title": "近江町市場 早餐",
+          "kind": "food", "variant": "B", "map": "近江町市場 金沢市 石川県",
+          "durationMin": 60,
+          "highlights": ["海鮮丼 or 東出珈琲。早上 7–9 点是本地餐厅采买的时间，最有意思"]
+        },
+        {
+          "start": "09:30", "end": "11:30",
+          "title": "国立工芸館 / 金沢蓄音器館",
+          "kind": "sight", "variant": "B", "map": "国立工芸館 金沢",
+          "durationMin": 120,
+          "highlights": [
+            "国立工芸館：从东京迁来的国立馆，⭐ 冷门好馆",
+            "金沢蓄音器館：⭐ 每天 3 回现场放留声机，本地人都不一定知道"
+          ]
+        },
+        {
+          "start": "11:30", "end": "12:30",
+          "title": "昼食 — おでん 黒百合（金沢駅 百番街）",
+          "kind": "food", "variant": "B", "map": "おでん 黒百合 金沢百番街",
+          "durationMin": 60, "hours": "11:00–21:30",
+          "highlights": ["昭和28年創業，⭐ 回程当天最后一顿的完美选择", "站着吃一份おでん配一杯地酒，10 分钟，但会记很久"]
+        },
+
+        {
+          "start": "16:00", "end": "17:00",
+          "title": "金沢百番街「あんと」买手信",
+          "kind": "shop", "variant": "both", "map": "金沢百番街 あんと 金沢駅",
+          "durationMin": 60, "hours": "8:30–20:00",
+          "highlights": [
+            "别在东茶屋街买——这里品类最全、价格一样",
+            "中田屋のきんつば 是金泽人自己送礼用的",
+            "越山甘清堂 / 不室屋の麩 / 佃の佃煮"
+          ]
+        },
+        {
+          "start": "17:30", "end": "17:45",
+          "title": "新幹線 で 東京へ",
+          "kind": "transit", "variant": "both",
+          "durationMin": 15,
+          "warn": "お盆前一天，指定席务必早订。",
+          "transit": { "mode": "train", "detail": "北陸新幹線 金沢 → 東京 約2h30m" }
+        }
+      ]
+    }
+  ],
+
+  "phrases": [
+    { "group": "预约", "local": "もしもし、予約をお願いしたいのですが。", "translation": "喂您好，我想预约。" },
+    { "group": "预约", "local": "8月11日、大人2名で、15時ごろは空いていますか？", "translation": "8月11日，2位成人，15点左右有位置吗？" },
+    { "group": "预约", "local": "◯◯と申します。電話番号は090-XXXX-XXXXです。", "translation": "我姓◯◯，电话是090-XXXX-XXXX。" },
+    { "group": "餐厅", "local": "おすすめは何ですか？", "translation": "有什么推荐的？" },
+    { "group": "餐厅", "local": "今日の地物（じもの）はありますか？", "reading": "きょうのじもの", "translation": "今天有本地产的（鱼）吗？", "note": "⭐ 这句一问，店主态度会变" },
+    { "group": "餐厅", "local": "地酒を一合ください。", "translation": "来一合本地清酒。" },
+    { "group": "餐厅", "local": "車麸と赤巻をください。", "reading": "くるまふ / あかまき", "translation": "请给我车麸和赤卷。", "note": "金泽おでん必点" },
+    { "group": "餐厅", "local": "お会計お願いします。", "translation": "买单。" },
+    { "group": "餐厅", "local": "ごちそうさまでした。", "translation": "谢谢款待。", "note": "走的时候一定说" },
+    { "group": "租车", "local": "レギュラー満タンで。", "translation": "92号加满。" },
+    { "group": "租车", "local": "ETCカードは付いていますか？", "translation": "有ETC卡吗？", "note": "高速必用，取车时务必确认" },
+    { "group": "租车", "local": "現金でお願いします / カードで。", "translation": "付现金 / 刷卡。" }
+  ],
+
+  "links": [
+    { "group": "官方", "label": "ほっと石川旅ねっと（石川县观光官方）", "url": "https://www.hot-ishikawa.jp/" },
+    { "group": "官方", "label": "金沢21世紀美術館 来館案内・休館日", "url": "https://www.kanazawa21.jp/data_list.php?g=7&d=1" },
+    { "group": "官方", "label": "兼六園 開園時間・入園料", "url": "https://kenrokuen.or.jp/information/" },
+    { "group": "官方", "label": "白川郷観光協会 アクセス", "url": "https://shirakawa-go.gr.jp/access/" },
+    { "group": "官方", "label": "五箇山NANTO観光機構", "url": "https://www.tabi-nanto.jp/archives/25010" },
+    { "group": "官方", "label": "富山県美術館 ご利用案内", "url": "https://tad-toyama.jp/visitor/general" },
+    { "group": "官方", "label": "山中温泉観光協会", "url": "https://www.yamanaka-spa.or.jp/" },
+    { "group": "路况", "label": "石川みち情報ネット（道路規制）", "url": "https://douro.pref.ishikawa.lg.jp/" },
+    { "group": "路况", "label": "のと里山海道 復旧状況（国交省）", "url": "https://www.hrr.mlit.go.jp/kanazawa/R6_notohantoujisin/index.html" },
+    { "group": "购票", "label": "金沢21世紀美術館 オンラインチケット", "url": "https://www.e-tix.jp/kanazawa21/" }
+  ]
+}
