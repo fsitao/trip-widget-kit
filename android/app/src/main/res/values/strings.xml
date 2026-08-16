@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Trip Widget</string>
+    <string name="title_activity_main">Trip Widget</string>
+    <string name="package_name">dev.tripwidgetkit.android</string>
+    <string name="custom_url_scheme">dev.tripwidgetkit.android</string>
+    <string name="trip_widget_name">Trip Widget · Small</string>
+    <string name="trip_widget_description">小号：状态、当前项和下一步</string>
+    <string name="trip_widget_medium_name">Trip Widget · Medium（推荐）</string>
+    <string name="trip_widget_medium_description">中号：天气、当前项、逐时预报和前后步骤</string>
+    <string name="trip_widget_large_name">Trip Widget · Large</string>
+    <string name="trip_widget_large_description">大号：中号全部内容，以及下一步看点、交通和注意事项</string>
+</resources>

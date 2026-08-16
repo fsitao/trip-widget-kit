@@ -152,6 +152,17 @@ docs/
 
 ---
 
+## 通过 GitHub Actions 构建 Android APK
+
+1. Fork 本仓库到自己的 GitHub 账号。
+2. 在自己的 fork 中修改 `web/trip.json`，并提交到默认分支。
+3. 打开 fork 的 **Actions** 页面；如果 GitHub 提示 Actions 尚未启用，先点击启用。
+4. 选择 **Build Android APK**，点击 **Run workflow** 并确认运行。
+5. 构建完成后打开该次运行，在 **Artifacts** 中下载 `trip-widget-debug-apk`。
+6. 解压 artifact，得到 `app-debug.apk`。
+
+---
+
 ## License
 
 MIT © fsitao

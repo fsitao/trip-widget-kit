@@ -1,0 +1,14 @@
+{
+  "appId": "dev.tripwidgetkit.android",
+  "appName": "Trip Widget",
+  "webDir": "dist",
+  "backgroundColor": "#0E1116",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css"
+    }
+  }
+}

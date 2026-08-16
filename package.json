@@ -13,11 +13,17 @@
     "test:logic": "node test/timeline.test.mjs",
     "test:render": "node test/render.test.mjs",
     "build": "node scripts/build.mjs",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "android:prepare": "node scripts/android-prepare.mjs"
   },
   "devDependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/cli": "^8.5.0",
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
     "jsdom": "^26.0.0"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.5.0"
   }
 }

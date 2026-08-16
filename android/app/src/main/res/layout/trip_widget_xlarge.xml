@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/trip_widget_background"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/widget_medium_content"
+        layout="@layout/trip_widget_large"
+        android:layout_width="match_parent"
+        android:layout_height="220dp" />
+
+    <LinearLayout
+        android:id="@+id/widget_next_details"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="12dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:text="下一步详情"
+            android:textColor="#FF8A3D"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/widget_detail_highlight_1"
+            style="@style/TripWidgetDetail"
+            android:layout_marginTop="5dp" />
+
+        <TextView
+            android:id="@+id/widget_detail_highlight_2"
+            style="@style/TripWidgetDetail" />
+
+        <TextView
+            android:id="@+id/widget_detail_transit"
+            style="@style/TripWidgetDetailSecondary"
+            android:layout_marginTop="4dp" />
+
+        <TextView
+            android:id="@+id/widget_detail_warning"
+            style="@style/TripWidgetDetailWarning"
+            android:layout_marginTop="3dp" />
+    </LinearLayout>
+</LinearLayout>
