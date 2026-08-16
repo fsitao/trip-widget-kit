@@ -152,6 +152,17 @@ docs/
 
 ---
 
+## GitHub Actions で Android APK をビルドする
+
+1. このリポジトリを自分の GitHub アカウントへ Fork します。
+2. 自分の Fork で `web/trip.json` を編集し、デフォルトブランチへコミットします。
+3. Fork の **Actions** タブを開きます。GitHub から Actions の有効化を求められた場合は、先に有効化してください。
+4. **Build Android APK** を選び、**Run workflow** をクリックして実行を確定します。
+5. 実行完了後、その実行結果を開き、**Artifacts** から `trip-widget-debug-apk` をダウンロードします。
+6. Artifact を展開すると、インストールおよびテスト用の `app-debug.apk` が得られます。
+
+---
+
 ## ライセンス
 
 MIT © fsitao
