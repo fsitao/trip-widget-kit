@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/trip_widget_background"
+    android:clipToOutline="true"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/trip_widget_badge"
+            android:fontFamily="sans-serif-medium"
+            android:text="进行中"
+            android:textColor="#FF8A3D"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/widget_date"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="#8B949E"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/widget_weather_summary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="end"
+            android:maxLines="1"
+            android:text="天气更新中"
+            android:textColor="#F2F4F7"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="7dp"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:maxLines="2"
+        android:textColor="#F2F4F7"
+        android:textSize="19sp" />
+
+    <TextView
+        android:id="@+id/widget_time"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="#FF8A3D"
+        android:textSize="11sp" />
+
+    <LinearLayout
+        android:id="@+id/widget_weather_row"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="2dp"
+            android:layout_weight="1"
+            android:background="@drawable/trip_widget_weather_cell"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="3dp">
+            <TextView android:id="@+id/widget_hour_1" style="@style/TripWidgetHour" />
+            <TextView android:id="@+id/widget_icon_1" style="@style/TripWidgetWeatherIcon" />
+            <TextView android:id="@+id/widget_temp_1" style="@style/TripWidgetTemperature" />
+            <TextView android:id="@+id/widget_pop_1" style="@style/TripWidgetPrecipitation" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:layout_weight="1"
+            android:background="@drawable/trip_widget_weather_cell"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="3dp">
+            <TextView android:id="@+id/widget_hour_2" style="@style/TripWidgetHour" />
+            <TextView android:id="@+id/widget_icon_2" style="@style/TripWidgetWeatherIcon" />
+            <TextView android:id="@+id/widget_temp_2" style="@style/TripWidgetTemperature" />
+            <TextView android:id="@+id/widget_pop_2" style="@style/TripWidgetPrecipitation" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:layout_weight="1"
+            android:background="@drawable/trip_widget_weather_cell"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="3dp">
+            <TextView android:id="@+id/widget_hour_3" style="@style/TripWidgetHour" />
+            <TextView android:id="@+id/widget_icon_3" style="@style/TripWidgetWeatherIcon" />
+            <TextView android:id="@+id/widget_temp_3" style="@style/TripWidgetTemperature" />
+            <TextView android:id="@+id/widget_pop_3" style="@style/TripWidgetPrecipitation" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:layout_weight="1"
+            android:background="@drawable/trip_widget_weather_cell"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="3dp">
+            <TextView android:id="@+id/widget_hour_4" style="@style/TripWidgetHour" />
+            <TextView android:id="@+id/widget_icon_4" style="@style/TripWidgetWeatherIcon" />
+            <TextView android:id="@+id/widget_temp_4" style="@style/TripWidgetTemperature" />
+            <TextView android:id="@+id/widget_pop_4" style="@style/TripWidgetPrecipitation" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="2dp"
+            android:layout_weight="1"
+            android:background="@drawable/trip_widget_weather_cell"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="3dp">
+            <TextView android:id="@+id/widget_hour_5" style="@style/TripWidgetHour" />
+            <TextView android:id="@+id/widget_icon_5" style="@style/TripWidgetWeatherIcon" />
+            <TextView android:id="@+id/widget_temp_5" style="@style/TripWidgetTemperature" />
+            <TextView android:id="@+id/widget_pop_5" style="@style/TripWidgetPrecipitation" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_todo_block"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="9dp"
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/widget_todo_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#8B949E"
+            android:textSize="11sp" />
+        <TextView android:id="@+id/widget_todo_1" style="@style/TripWidgetTodo" />
+        <TextView android:id="@+id/widget_todo_2" style="@style/TripWidgetTodo" />
+        <TextView android:id="@+id/widget_todo_3" style="@style/TripWidgetTodo" />
+        <TextView android:id="@+id/widget_todo_4" style="@style/TripWidgetTodo" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_previous_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="9dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <TextView
+            android:id="@+id/widget_previous_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#8B949E"
+            android:textSize="10sp" />
+        <TextView
+            android:id="@+id/widget_previous_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="#D4D8DE"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_next_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="7dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <TextView
+            android:id="@+id/widget_next_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#4FA3FF"
+            android:textSize="10sp" />
+        <TextView
+            android:id="@+id/widget_next_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="#F2F4F7"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="1dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:text="" />
+
+    <TextView
+        android:id="@+id/widget_footer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:gravity="end"
+        android:maxLines="1"
+        android:textColor="#5A6472"
+        android:textSize="9sp" />
+</LinearLayout>

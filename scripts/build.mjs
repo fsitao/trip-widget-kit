@@ -7,6 +7,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
 const dataDir = new URL("data/", root);
@@ -33,8 +34,9 @@ const out = html.replace(
 if (out === html) { console.error("Could not find the trip-data placeholder in web/index.html"); process.exit(1); }
 
 const outPath = new URL(outArg, root);
-mkdirSync(dirname(outPath.pathname), { recursive: true });
-writeFileSync(outPath, out);
+const outFile = fileURLToPath(outPath);
+mkdirSync(dirname(outFile), { recursive: true });
+writeFileSync(outFile, out);
 
 const kb = (Buffer.byteLength(out) / 1024).toFixed(1);
 console.log(`✓ ${outArg}  (${kb} KB, self-contained)`);
